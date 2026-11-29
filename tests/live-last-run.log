@@ -1,0 +1,21 @@
+  PASS live: fresh visitor total 0
+  PASS live: fresh visitor empty state
+  PASS live: food card visible
+  PASS live: card shows Expiring Soon
+  PASS live: card shows 2 days left
+  PASS live: dashboard total 1
+  PASS live: dashboard soon 1
+  PASS live: attention lists Live Milk
+  PASS live: history shows Live Milk consumed
+  PASS live: dashboard total 0 after consume
+  PASS live: history kept after reload
+  PASS live: service worker controls page
+  PASS live: offline reload shows app
+  PASS live: offline reload keeps history
+  PASS live: no overflow at 375px
+  PASS live: bottom nav visible at 375px
+  PASS live: zero page errors (0)
+  PASS live: zero console errors (0)
+  PASS live: zero external requests (0)
+
+19 passed, 0 failed
