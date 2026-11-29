@@ -1,0 +1,116 @@
+  PASS fresh: total 0
+  PASS fresh: within 0
+  PASS fresh: soon 0
+  PASS fresh: past 0
+  PASS fresh: dashboard empty state visible
+  PASS fresh: attention empty note visible
+  PASS fresh: timeline empty note visible
+  PASS fresh: recent empty note visible
+  PASS fresh: date line shows today
+  PASS card shows Milk
+  PASS card shows category + location
+  PASS card shows Expiring Soon
+  PASS card shows 3 days left
+  PASS card shows notes
+  PASS card shows expiry date
+  PASS stats: total 1
+  PASS stats: soon 1
+  PASS attention lists Milk
+  PASS timeline lists Milk
+  PASS recent lists Milk
+  PASS empty state hidden after add
+  PASS 1-char name rejected, dialog stays open
+  PASS 1-char name shows error
+  PASS future purchase date rejected
+  PASS future opened date rejected
+  PASS missing expiry rejected
+  PASS rejected adds saved nothing (still 1 item)
+  PASS 4 items total
+  PASS Yogurt chip Expires Today
+  PASS Old Bread chip Past Expiry
+  PASS Rice chip Within Date
+  PASS Old Bread shows 4 days past expiry
+  PASS stats: total 4
+  PASS stats: within 1
+  PASS stats: soon 2 (Milk + Yogurt)
+  PASS stats: past 1
+  PASS attention order: Old Bread before Yogurt before Milk
+  PASS threshold 1: soon drops to 1 (Yogurt only)
+  PASS threshold 1: within rises to 2
+  PASS threshold 7: soon back to 2
+  PASS Use First order: Old Bread, Yogurt, Milk, Rice
+  PASS Yogurt consumed: Use First now 3 items
+  PASS history shows Yogurt consumed
+  PASS discard opens confirm dialog
+  PASS discard cancelled: Old Bread still listed
+  PASS Old Bread discarded: Use First now 2 items
+  PASS history has 2 entries
+  PASS history shows Old Bread discarded
+  PASS waste table: Nov 2026, 1 discarded, 1 consumed
+  PASS stats after resolve: total 2
+  PASS stats after resolve: past 0
+  PASS search milk finds 1
+  PASS no-match shows empty state
+  PASS category Dairy finds 2 (Milk + Yogurt)
+  PASS status Active finds 2
+  PASS status Past Expiry finds 0 (Old Bread discarded)
+  PASS status Consumed finds 1 (Yogurt)
+  PASS sort alpha first is Milk
+  PASS sort recent first is Rice
+  PASS sort nearest first is Milk (active items first)
+  PASS sort nearest puts resolved items last (Yogurt last)
+  PASS edit saved new name
+  PASS edit moved Milk to Within Date
+  PASS stats: soon now 0 after edit
+  PASS duplicate adds Rice (copy)
+  PASS 5 items after duplicate
+  PASS delete opens confirm dialog
+  PASS copy deleted, 4 items again
+  PASS history still 2 after delete
+  PASS reload: history still 2
+  PASS reload: total still 2
+  PASS stored JSON version 1, 4 items
+  PASS JSON export valid, 4 items
+  PASS CSV export header + 4 rows
+  PASS history CSV header + 2 rows
+  PASS bad import rejected
+  PASS bad import keeps 4 items
+  PASS good import accepted
+  PASS imported theme light applied
+  PASS imported data: total 1
+  PASS dark theme applies
+  PASS dark theme persists after reload
+  PASS sidebar nav click opens My Food
+  PASS hash is #/food
+  PASS lowercase delete keeps button disabled
+  PASS DELETE enables button
+  PASS delete-all opens confirm dialog
+  PASS delete-all empties stats
+  PASS delete-all shows empty state
+  PASS no overflow at 375px on #/dashboard (scroll 375)
+  PASS no overflow at 375px on #/food (scroll 375)
+  PASS no overflow at 375px on #/usefirst (scroll 375)
+  PASS no overflow at 375px on #/settings (scroll 375)
+  PASS no overflow at 768px on #/dashboard (scroll 768)
+  PASS no overflow at 768px on #/food (scroll 768)
+  PASS no overflow at 768px on #/usefirst (scroll 768)
+  PASS no overflow at 768px on #/settings (scroll 768)
+  PASS no overflow at 1024px on #/dashboard (scroll 1024)
+  PASS no overflow at 1024px on #/food (scroll 1024)
+  PASS no overflow at 1024px on #/usefirst (scroll 1024)
+  PASS no overflow at 1024px on #/settings (scroll 1024)
+  PASS no overflow at 1440px on #/dashboard (scroll 1440)
+  PASS no overflow at 1440px on #/food (scroll 1440)
+  PASS no overflow at 1440px on #/usefirst (scroll 1440)
+  PASS no overflow at 1440px on #/settings (scroll 1440)
+  PASS bottom nav visible at 375px
+  PASS sidebar visible at 1280px
+  PASS keyboard focus lands on a control (BUTTON outline:3px solid)
+  PASS service worker active
+  PASS sw cache freshclock-v1 exists
+  PASS offline reload still shows app
+  PASS zero page errors (0)
+  PASS zero console errors (0)
+  PASS zero external requests (0)
+
+114 passed, 0 failed

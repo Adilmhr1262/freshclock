@@ -1,0 +1,27 @@
+  INFO 320px #/dashboard: innerWidth=320, scrollWidth=320, overflowing=["A.skip-link"]
+  PASS 320px #/dashboard: no horizontal overflow (inner 320, scroll 320)
+  INFO 320px #/food: innerWidth=320, scrollWidth=320, overflowing=["A.skip-link"]
+  PASS 320px #/food: no horizontal overflow (inner 320, scroll 320)
+  INFO 320px #/usefirst: innerWidth=320, scrollWidth=320, overflowing=["A.skip-link"]
+  PASS 320px #/usefirst: no horizontal overflow (inner 320, scroll 320)
+  INFO 320px #/settings: innerWidth=320, scrollWidth=320, overflowing=["A.skip-link"]
+  PASS 320px #/settings: no horizontal overflow (inner 320, scroll 320)
+  PASS 320px: bottom nav visible
+  PASS 320px: sidebar hidden
+  PASS 320px: card visible
+  PASS 320px: form saves a food item
+  PASS 320px: consume marks item (history shows Test Milk)
+  INFO 1920px #/dashboard: innerWidth=1920, scrollWidth=1920, overflowing=["A.skip-link"]
+  PASS 1920px #/dashboard: no horizontal overflow (inner 1920, scroll 1920)
+  INFO 1920px #/food: innerWidth=1920, scrollWidth=1920, overflowing=["A.skip-link"]
+  PASS 1920px #/food: no horizontal overflow (inner 1920, scroll 1920)
+  INFO 1920px #/usefirst: innerWidth=1920, scrollWidth=1920, overflowing=["A.skip-link"]
+  PASS 1920px #/usefirst: no horizontal overflow (inner 1920, scroll 1920)
+  INFO 1920px #/settings: innerWidth=1920, scrollWidth=1920, overflowing=["A.skip-link"]
+  PASS 1920px #/settings: no horizontal overflow (inner 1920, scroll 1920)
+  PASS 1920px: sidebar visible
+  PASS 1920px: bottom nav hidden
+  PASS zero page errors (0)
+  PASS zero console errors (0)
+
+17 passed, 0 failed

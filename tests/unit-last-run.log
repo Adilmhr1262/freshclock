@@ -1,0 +1,50 @@
+PASS todayString is a local YYYY-MM-DD date
+PASS parseDate rejects 2026-02-29 (not a leap year)
+PASS parseDate accepts 2028-02-29 (leap year)
+PASS parseDate rejects wrong shapes
+PASS daysBetween counts whole calendar days
+PASS daysUntilExpiry is negative past expiry
+PASS formatDate renders 29 Nov 2026
+PASS monthKey and formatMonthKey round-trip
+PASS addDays crosses month boundary
+PASS status: within date beyond threshold
+PASS status: expiring soon inside threshold
+FAIL status: threshold edge — exactly threshold days is soon, threshold+1 is within — Expected values to be strictly equal:
++ actual - expected
+
++ 'within-date'
+- 'expiring-soon'
+
+PASS status: expires today
+PASS status: past expiry
+PASS status: consumed/discarded have no expiry status
+PASS daysLabel wording
+PASS validation accepts a full valid record
+PASS validation accepts minimal record (no optional dates, no notes)
+PASS validation rejects 1-char name and 101-char name
+PASS validation rejects missing/invalid category and location
+PASS validation rejects missing or invalid expiry date
+PASS validation rejects future purchase and opened dates
+PASS validation rejects notes over 500 chars
+PASS normaliseItem trims name and drops empty optional dates
+PASS dashboardStats excludes consumed/discarded
+PASS attentionItems caps at 5, past expiry first, then today, then soon
+PASS filterItems: search matches name, category, notes
+PASS filterItems: category/location/status filters combine
+PASS filterItems: sorts nearest, recent, alpha
+PASS monthlyWaste groups discarded/consumed by resolved month, newest first
+PASS storage starts empty with default settings
+PASS storage round-trips items and settings
+PASS storage preserves corrupt data and starts empty
+PASS storage rejects wrong-shaped JSON as corrupt
+PASS storage falls back to memory when backend throws
+PASS storage sanitises bad theme/threshold on load
+PASS backup build and validated import round-trip
+PASS backup import rejects wrong app
+PASS backup import rejects a bad record and keeps nothing
+PASS backup import rejects duplicate ids
+PASS backup import accepts missing settings with defaults
+PASS CSV export escapes quotes/commas and neutralises formulas
+PASS history CSV only includes consumed/discarded
+
+42 unit checks passed.

@@ -1,0 +1,1 @@
+{"description":"FreshClock — personal food expiry and freshness tracker. Static site, no backend.","name":"freshclock","private":true,"scripts":{"test":"node tests/freshclock-unit.js","test:browser":"node tests/freshclock-test.cjs","test:responsive":"node tests/freshclock-responsive.cjs","test:verify":"node tests/freshclock-verify.cjs"},"version":"1.0.0"}

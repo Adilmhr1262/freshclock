@@ -1,0 +1,24 @@
+  PASS A: stored JSON byte-identical after browser restart
+  PASS A: item kept after restart
+  PASS A: dark theme kept after restart
+  PASS B: Add Food reachable by Tab
+  PASS B: dialog opens by keyboard
+  PASS B: focus trapped inside dialog over 25 Tabs
+  PASS B: Escape closes dialog
+  PASS B: tab reaches category select
+  PASS B: tab reaches location select
+  PASS B: tab reaches expiry date
+  PASS B: keyboard date entry fills expiry
+  PASS B: Tab reaches Save food button
+  PASS B: keyboard-only form saved the item
+  PASS C: service worker controls the page
+  PASS C: offline reload shows the app
+  PASS C: item created while offline
+  PASS C: offline reload keeps data + history
+  PASS C: JSON backup exports while offline
+  PASS D: history entry removed with the item (no orphan)
+  PASS D: other items intact after delete (2 left)
+  PASS zero page errors (0)
+  PASS zero console errors (0)
+
+22 passed, 0 failed

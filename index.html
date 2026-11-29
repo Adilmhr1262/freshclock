@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="FreshClock — track food expiry dates, use food before it goes off, and cut household food waste.">
+<meta name="theme-color" content="#0D9488">
+<title>FreshClock — Food expiry tracker</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="sidebar" aria-label="Main navigation">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="brand-name">FreshClock</span>
+    </div>
+    <nav aria-label="Sections">
+      <ul class="nav-list">
+        <li><button type="button" class="nav-item is-active" data-nav="dashboard" aria-current="page"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="12" width="7" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="16" width="7" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Dashboard</span></button></li>
+        <li><button type="button" class="nav-item" data-nav="food"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 10h16v2a8 8 0 0 1-16 0v-2z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 10V6M15 10V6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>My Food</span></button></li>
+        <li><button type="button" class="nav-item" data-nav="usefirst"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Use First</span></button></li>
+        <li><button type="button" class="nav-item" data-nav="settings"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2.1-1.2L14 3h-4l-.5 2.7a7 7 0 0 0-2.1 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2.1 1.2L10 21h4l.5-2.7a7 7 0 0 0 2.1-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Settings</span></button></li>
+      </ul>
+    </nav>
+    <p class="sidebar-note">Your food list stays on this device. Dates are a guide, not a safety guarantee.</p>
+  </header>
+
+  <main id="main" class="main" tabindex="-1">
+    <!-- Dashboard -->
+    <section class="page" id="page-dashboard" aria-labelledby="dashboard-heading">
+      <div class="page-head">
+        <div>
+          <h1 id="dashboard-heading" tabindex="-1">Dashboard</h1>
+          <p class="page-sub" id="dashboard-date"></p>
+        </div>
+        <button type="button" class="btn btn-primary" id="quick-add-btn">Quick Add Food</button>
+      </div>
+      <div class="stat-grid" role="group" aria-label="Food summary">
+        <div class="stat-card"><p class="stat-value" id="stat-total">0</p><p class="stat-label">Total Items</p></div>
+        <div class="stat-card stat-ok"><p class="stat-value" id="stat-within">0</p><p class="stat-label">Within Date</p></div>
+        <div class="stat-card stat-warn"><p class="stat-value" id="stat-soon">0</p><p class="stat-label">Expiring Soon</p></div>
+        <div class="stat-card stat-bad"><p class="stat-value" id="stat-past">0</p><p class="stat-label">Past Expiry</p></div>
+      </div>
+      <div class="dash-grid">
+        <div class="card">
+          <h2>Needs attention</h2>
+          <ul class="attention-list" id="attention-list"></ul>
+          <p class="empty-note" id="attention-empty" hidden>Nothing needs attention right now. Everything is within date.</p>
+        </div>
+        <div class="card">
+          <h2>Upcoming expiry</h2>
+          <ol class="timeline" id="timeline-list"></ol>
+          <p class="empty-note" id="timeline-empty" hidden>No upcoming expiry dates.</p>
+        </div>
+        <div class="card">
+          <h2>Recently added</h2>
+          <ul class="recent-list" id="recent-list"></ul>
+          <p class="empty-note" id="recent-empty" hidden>No food added yet.</p>
+        </div>
+      </div>
+      <div class="card empty-state" id="dashboard-empty" hidden>
+        <h2>Your fridge, on the clock</h2>
+        <p>Add your first food item with its expiry date and FreshClock will tell you what to use first. Nothing is stored here until you add it.</p>
+        <button type="button" class="btn btn-primary" id="empty-add-btn">Add your first food</button>
+      </div>
+    </section>
+
+    <!-- My Food -->
+    <section class="page" id="page-food" aria-labelledby="food-heading" hidden>
+      <div class="page-head">
+        <div>
+          <h1 id="food-heading" tabindex="-1">My Food</h1>
+          <p class="page-sub">Every food item, with its expiry date.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="add-food-btn">Add Food</button>
+      </div>
+      <div class="card filters" role="search" aria-label="Search and filter food">
+        <div class="field">
+          <label for="search-input">Search</label>
+          <input type="search" id="search-input" placeholder="Search by name, category or notes" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="filter-category">Category</label>
+          <select id="filter-category">
+            <option value="">All categories</option>
+            <option>Dairy</option><option>Meat</option><option>Vegetables</option><option>Fruit</option><option>Leftovers</option><option>Snacks</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-location">Storage</label>
+          <select id="filter-location">
+            <option value="">All locations</option>
+            <option>Fridge</option><option>Freezer</option><option>Pantry</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-status">Status</label>
+          <select id="filter-status">
+            <option value="">All statuses</option>
+            <option value="active">Active</option>
+            <option value="within-date">Within Date</option>
+            <option value="expiring-soon">Expiring Soon</option>
+            <option value="expires-today">Expires Today</option>
+            <option value="past-expiry">Past Expiry</option>
+            <option value="consumed">Consumed</option>
+            <option value="discarded">Discarded</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sort-select">Sort by</label>
+          <select id="sort-select">
+            <option value="nearest">Nearest expiry</option>
+            <option value="recent">Recently added</option>
+            <option value="alpha">Alphabetical</option>
+          </select>
+        </div>
+      </div>
+      <p class="result-count" id="food-count" aria-live="polite"></p>
+      <ul class="food-grid" id="food-grid"></ul>
+      <p class="empty-note card" id="food-empty" hidden>No food matches. Try clearing the search or filters, or add a food item.</p>
+    </section>
+
+    <!-- Use First -->
+    <section class="page" id="page-usefirst" aria-labelledby="usefirst-heading" hidden>
+      <div class="page-head">
+        <div>
+          <h1 id="usefirst-heading" tabindex="-1">Use First</h1>
+          <p class="page-sub">Eat these before they go off. Past expiry and expiring soon, nearest first.</p>
+        </div>
+      </div>
+      <ul class="food-grid" id="usefirst-list"></ul>
+      <p class="empty-note card" id="usefirst-empty" hidden>Nothing urgent. Everything is within date.</p>
+      <div class="card">
+        <h2>Monthly food waste</h2>
+        <p class="muted">Counts of items you recorded as discarded or consumed, by month.</p>
+        <table class="waste-table" id="waste-table">
+          <thead><tr><th scope="col">Month</th><th scope="col">Discarded</th><th scope="col">Consumed</th></tr></thead>
+          <tbody id="waste-body"></tbody>
+        </table>
+        <p class="empty-note" id="waste-empty" hidden>No consumed or discarded items yet.</p>
+      </div>
+      <div class="card">
+        <h2>History</h2>
+        <ul class="history-list" id="history-list"></ul>
+        <p class="empty-note" id="history-empty" hidden>No consumed or discarded items yet.</p>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section class="page" id="page-settings" aria-labelledby="settings-heading" hidden>
+      <div class="page-head">
+        <div>
+          <h1 id="settings-heading" tabindex="-1">Settings</h1>
+          <p class="page-sub">Appearance, warnings, and your data.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Appearance</h2>
+        <fieldset class="theme-field">
+          <legend>Theme</legend>
+          <label><input type="radio" name="theme" value="light"> Light</label>
+          <label><input type="radio" name="theme" value="dark"> Dark</label>
+          <label><input type="radio" name="theme" value="system"> System</label>
+        </fieldset>
+      </div>
+      <div class="card">
+        <h2>Expiry warnings</h2>
+        <div class="field">
+          <label for="threshold-select">Warn me when food expires within</label>
+          <select id="threshold-select">
+            <option value="1">1 day</option>
+            <option value="2">2 days</option>
+            <option value="3">3 days</option>
+            <option value="5">5 days</option>
+            <option value="7">7 days</option>
+          </select>
+          <p class="hint">Items expiring within this many days show as Expiring Soon.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Backup and export</h2>
+        <p class="muted">Keep a copy of your food list. The JSON backup can be imported back later.</p>
+        <div class="btn-row">
+          <button type="button" class="btn" id="export-json-btn">Export JSON backup</button>
+          <button type="button" class="btn" id="export-csv-btn">Export food as CSV</button>
+          <button type="button" class="btn" id="export-history-csv-btn">Export history as CSV</button>
+        </div>
+        <div class="field import-field">
+          <label for="import-file">Import JSON backup</label>
+          <input type="file" id="import-file" accept="application/json,.json">
+          <p class="hint">Import replaces all current data. A bad file is rejected and your data stays untouched.</p>
+          <p class="error-text" id="import-error" role="alert" hidden></p>
+        </div>
+        <div id="corrupt-box" hidden>
+          <p class="warning-text">Your saved data was damaged and could not be read, so FreshClock started empty. The damaged copy is kept here:</p>
+          <button type="button" class="btn" id="download-corrupt-btn">Download damaged data</button>
+        </div>
+      </div>
+      <div class="card danger-zone">
+        <h2>Delete all data</h2>
+        <p class="muted">This removes every food item, all history, and your settings from this device. It cannot be undone.</p>
+        <div class="field">
+          <label for="delete-all-input">Type DELETE to confirm</label>
+          <input type="text" id="delete-all-input" placeholder="DELETE" autocomplete="off" aria-describedby="delete-all-hint">
+          <p class="hint" id="delete-all-hint">The button stays disabled until you type DELETE exactly.</p>
+        </div>
+        <button type="button" class="btn btn-danger" id="delete-all-btn" disabled>Delete all data</button>
+      </div>
+      <p class="muted about-note">FreshClock stores everything in this browser only. No accounts, no servers, no tracking. Expiry dates are the dates you enter; food within its date is not guaranteed safe to eat — check it before you eat it.</p>
+    </section>
+  </main>
+</div>
+
+<nav class="bottom-nav" aria-label="Sections">
+  <button type="button" class="bottom-nav-item is-active" data-nav="dashboard" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="12" width="7" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="16" width="7" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Dashboard</span></button>
+  <button type="button" class="bottom-nav-item" data-nav="food"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 10h16v2a8 8 0 0 1-16 0v-2z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 10V6M15 10V6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>My Food</span></button>
+  <button type="button" class="bottom-nav-item" data-nav="usefirst"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Use First</span></button>
+  <button type="button" class="bottom-nav-item" data-nav="settings"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2.1-1.2L14 3h-4l-.5 2.7a7 7 0 0 0-2.1 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2.1 1.2L10 21h4l.5-2.7a7 7 0 0 0 2.1-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Settings</span></button>
+</nav>
+
+<!-- Food form dialog -->
+<div class="dialog-overlay" id="food-dialog" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="food-dialog-title">
+    <h2 id="food-dialog-title">Add food</h2>
+    <form id="food-form" novalidate>
+      <div class="field">
+        <label for="f-name">Food name</label>
+        <input type="text" id="f-name" required minlength="2" maxlength="100" autocomplete="off">
+        <p class="hint">2 to 100 characters.</p>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="f-category">Category</label>
+          <select id="f-category" required>
+            <option value="">Choose a category</option>
+            <option>Dairy</option><option>Meat</option><option>Vegetables</option><option>Fruit</option><option>Leftovers</option><option>Snacks</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-location">Storage location</label>
+          <select id="f-location" required>
+            <option value="">Choose a location</option>
+            <option>Fridge</option><option>Freezer</option><option>Pantry</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="f-purchase">Purchase date (optional)</label>
+          <input type="date" id="f-purchase">
+        </div>
+        <div class="field">
+          <label for="f-opened">Opened or prepared (optional)</label>
+          <input type="date" id="f-opened">
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-expiry">Expiry or use-by date</label>
+        <input type="date" id="f-expiry" required>
+      </div>
+      <div class="field">
+        <label for="f-notes">Notes (optional)</label>
+        <textarea id="f-notes" rows="3" maxlength="500" placeholder="e.g. Opened yesterday, smells fine"></textarea>
+        <p class="hint">Up to 500 characters.</p>
+      </div>
+      <p class="error-text" id="form-error" role="alert" hidden></p>
+      <div class="btn-row">
+        <button type="submit" class="btn btn-primary" id="food-save-btn">Save food</button>
+        <button type="button" class="btn" id="food-cancel-btn">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Confirm dialog -->
+<div class="dialog-overlay" id="confirm-dialog" hidden>
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <h2 id="confirm-title">Are you sure?</h2>
+    <p id="confirm-text"></p>
+    <div class="btn-row">
+      <button type="button" class="btn btn-danger" id="confirm-yes-btn">Yes, do it</button>
+      <button type="button" class="btn" id="confirm-no-btn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="date-utils.js"></script>
+<script src="logic.js"></script>
+<script src="storage.js"></script>
+<script src="backup.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
